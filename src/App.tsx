@@ -23,9 +23,9 @@ function App() {
         <Navigation />
         <main id="main-content">
           <Hero />
+          <Projects />
           <About />
           <Skills />
-          <Projects />
           <Experience />
           <Education />
           <Contact />

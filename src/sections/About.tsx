@@ -79,7 +79,7 @@ export default function About() {
               {/* Main image */}
               <div className="relative rounded-3xl overflow-hidden shadow-card-hover border border-theme-border">
                 <img
-                  src="/images/Profile Image.jpeg"
+                  src="/images/rafi.webp"
                   alt="About Md. Modacher Mahmud Rafi"
                   className="w-full aspect-square object-cover"
                 />
