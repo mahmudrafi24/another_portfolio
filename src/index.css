@@ -514,7 +514,7 @@ body {font-family:Arial,sans-serif;background:#090808;color:#fff7ea}
 .mast>a:last-child {border-bottom:1px solid;padding:8px 0}
 .poster {min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 6%}
 .poster:before {content:"";position:absolute;inset:0;background:linear-gradient(#0007,transparent 23%,transparent 68%,#000c),linear-gradient(90deg,#050101 20%,#090000ed 39%,transparent 69%),url("/images/rafi.webp") calc(75vw - max(53vw,65svh)) calc(12svh - max(39.5vw,48.5svh)) / max(102vw,125svh) auto no-repeat,#ff4234;background-blend-mode:normal,normal,multiply,normal;animation:focus-in 2s ease-out}
-.billing {position:relative;animation:appear .85s ease-out}
+.billing {position:relative;animation:appear 1.2s ease-out}
 .billing p {display:flex;align-items:center;gap:16px;letter-spacing:.28em;font-size:13px}
 .billing p:before {content:'';width:48px;height:2px;background:#ff402d}
 .poster h1,main section h2 {font:400 min(9.75vw,16svh)/1.03 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:.22em 0 .32em}
@@ -528,7 +528,7 @@ main section h2 {font-size:clamp(44px,6vw,100px)}
 #contact {text-align:center}
 #contact a {justify-content:center;margin:15px auto;width:fit-content;font-size:clamp(17px,2.4vw,36px)}
 @keyframes focus-in {from {transform:scale(1.055)}}
-@keyframes appear {from {opacity:0;transform:translateY(25px)}}
+@keyframes appear {from {opacity:0;filter:blur(10px);transform:translateY(25px)}}
 @media(max-aspect-ratio: 1/1){
   .poster {align-items:flex-end;padding-bottom:15svh}
   .poster:before {background:linear-gradient(#0009,transparent 20%,transparent 38%,#080000bf 58%,#060303 78%),url("/images/rafi.webp") center calc(12svh - max(43vw,39svh)) / max(111vw,101svh) auto no-repeat,#ff4234;background-blend-mode:normal,multiply,normal}
@@ -549,3 +549,7 @@ main section h2 {font-size:clamp(44px,6vw,100px)}
   html:root,html:root.dark {scroll-behavior:auto}
   .poster:before,.billing {animation:none}
 }
+@media (prefers-reduced-motion:no-preference) {
+  .typed::after {content:"";display:inline-block;width:2px;height:1em;vertical-align:-.1em;background:#ff493b;animation:blink .8s steps(2,end) infinite}
+}
+@keyframes blink {50% {opacity:0}}
