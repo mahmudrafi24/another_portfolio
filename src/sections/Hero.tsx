@@ -54,6 +54,7 @@ function Headline() {
 
 export default function Hero() {
   return <section id="home" className="poster">
+    <div className="portrait" aria-hidden="true" />
     <div className="billing">
       <Headline />
       <h1 aria-label="Md. Modacher Mahmud Rafi">Modacher<br/>Mahmud Rafi</h1>
