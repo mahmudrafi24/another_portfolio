@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -330,7 +329,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .project-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 32px; max-width: 950px; }
 .project-filters button { padding: 7px 13px; border: 1px solid var(--color-border); border-radius: 5px; font-size: 11px; color: var(--color-text-secondary); transition: .2s; }
 .project-filters button:hover { border-color: var(--color-primary); }
-.project-filters button[aria-pressed=true] { color: white; background: #0787bc; border-color: #0787bc; }
+.project-filters button[aria-pressed=true] { color: white; background: #bb281e; border-color: #bb281e; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .project-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); transition: transform .2s, border-color .2s; }
 .project-card:hover { transform: translateY(-4px); border-color: var(--color-primary); }
@@ -493,3 +492,60 @@ footer p, footer li { font-size: 12px; }
 .project-device-home { position: absolute; bottom: 7px; left: calc(50% - 35px); height: 4px; width: 70px; background: #8791a7; border-radius: 4px; }
 @media (max-width: 1023px) { .project-phone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
 @media (max-width: 639px) { .project-phone-grid { grid-template-columns: minmax(0, 350px); justify-content: center; padding: 6px; gap: 30px; } .project-device-screen { height: 650px; } }
+
+html:root, html:root.dark {
+  --color-bg:#090808; --color-surface:#141212; --color-primary:#ff493b;
+  --color-primary-dark:#ca2415; --color-accent:#ff7660; --color-text-primary:#fff7ea;
+  --color-text-secondary:#c4bbb6; --color-border:#382e2c; --color-glow:#ef301522;
+  scroll-padding-top:0; scroll-behavior:smooth;
+}
+body {font-family:Arial,sans-serif;background:#090808;color:#fff7ea}
+.mast,.credits,.credits div,.mast nav,.actions,.poster a,.mast a,#contact a {
+  display:flex;align-items:center;gap:12px
+}
+.mast,.credits {
+  position:absolute;z-index:2;left:5%;right:5%;justify-content:space-between
+}
+.mast,.poster {font:600 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#fff6e6}
+.mast {top:4svh}
+.mast nav {gap:3vw;position:absolute;left:50%;transform:translateX(-50%)}
+.mast .brand {font:38px/1 Anton;letter-spacing:-.04em;gap:1px}
+.brand span,.credits>a svg,.mast>a:last-child svg {color:#ff402d}
+.mast>a:last-child {border-bottom:1px solid;padding:8px 0}
+.poster {min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 6%}
+.poster:before {content:"";position:absolute;inset:0;background:linear-gradient(#0007,transparent 23%,transparent 68%,#000c),linear-gradient(90deg,#050101 20%,#090000ed 39%,transparent 69%),url("/images/rafi.webp") calc(75vw - max(53vw,65svh)) calc(12svh - max(39.5vw,48.5svh)) / max(102vw,125svh) auto no-repeat,#ff4234;background-blend-mode:normal,normal,multiply,normal;animation:focus-in 2s ease-out}
+.billing {position:relative;animation:appear .85s ease-out}
+.billing p {display:flex;align-items:center;gap:16px;letter-spacing:.28em;font-size:13px}
+.billing p:before {content:'';width:48px;height:2px;background:#ff402d}
+.poster h1,main section h2 {font:400 min(9.75vw,16svh)/1.03 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:.22em 0 .32em}
+.actions {gap:34px}
+.actions a:first-child {background:#ff402d;padding:18px 24px;color:#100604;gap:28px}
+.actions a:first-child:hover {background:#fff6e6}
+.mast a:hover,.poster a:hover,#contact a:hover {color:#ff604e}
+.credits {bottom:5svh;font-size:10px;letter-spacing:.2em}
+.credits div {gap:24px}
+main section h2 {font-size:clamp(44px,6vw,100px)}
+#contact {text-align:center}
+#contact a {justify-content:center;margin:15px auto;width:fit-content;font-size:clamp(17px,2.4vw,36px)}
+@keyframes focus-in {from {transform:scale(1.055)}}
+@keyframes appear {from {opacity:0;transform:translateY(25px)}}
+@media(max-aspect-ratio: 1/1){
+  .poster {align-items:flex-end;padding-bottom:15svh}
+  .poster:before {background:linear-gradient(#0009,transparent 20%,transparent 38%,#080000bf 58%,#060303 78%),url("/images/rafi.webp") center calc(12svh - max(43vw,39svh)) / max(111vw,101svh) auto no-repeat,#ff4234;background-blend-mode:normal,multiply,normal}
+  .poster h1 {font-size: min(15vw,12svh)}
+}
+@media(max-width:700px){
+  .mast,.poster {font-size:10px;letter-spacing:.08em}
+  .mast nav a:last-child {display:none}
+  .mast nav {left:42%;gap:5vw}
+  .mast .brand {font-size:29px}
+  .mast a {gap:4px}
+  .billing p {font-size:10px}
+  .actions {gap:24px}
+  .actions a:first-child {padding:14px 18px;gap:15px}
+  .credits {bottom:4svh;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html:root,html:root.dark {scroll-behavior:auto}
+  .poster:before,.billing {animation:none}
+}

@@ -9,6 +9,7 @@
     "deploy": "gh-pages -d dist -a"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",

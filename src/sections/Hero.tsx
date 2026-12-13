@@ -1,32 +1,19 @@
-import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import ParticleBackground from '@/components/ParticleBackground';
+import { ArrowDown, ArrowDownRight, Download, Github, Linkedin } from 'lucide-react'
 
 export default function Hero() {
-  return (
-    <section id="home" className="portfolio-hero">
-      <ParticleBackground />
-      <div className="hero-content">
-        <span className="hero-eyebrow">Hello!</span>
-        <h1><span className="hero-intro">I am</span> Md. Modacher<br />Mahmud Rafi</h1>
-        <p className="hero-role">Flutter Developer<span className="typing-cursor" aria-hidden="true">|</span></p>
-        <p className="hero-description">I am a Flutter developer with a strong background in mobile application
-          development. I specialize in building cross-platform apps with beautiful
-          UI and robust functionality.</p>
-        <div className="hero-meta">
-          <a href="mailto:work.rafi.mahmud@gmail.com"><Mail size={16} />work.rafi.mahmud@gmail.com</a>
-          <span><MapPin size={16} />Dhaka Division, Bangladesh</span>
-        </div>
-        <div className="hero-actions">
-          <a className="portfolio-button primary" href="#projects">View Projects<ArrowRight size={17} /></a>
-          <a className="portfolio-button secondary" href="/resume/Modacher_Mahmud_Rafi_Resume.pdf" download><Download size={17} />Download Resume</a>
-          <a className="hero-hire" href="#contact">Hire Me<ArrowRight size={15} /></a>
-        </div>
-        <div className="hero-socials">
-          <a href="https://github.com/mahmudrafi24" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={23} /></a>
-          <a href="https://linkedin.com/in/modacher-mahmud-rafi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={23} /></a>
-        </div>
+  return <section id="home" className="poster">
+    <div className="billing">
+      <p>Flutter Developer</p>
+      <h1 aria-label="Md. Modacher Mahmud Rafi">Modacher<br/>Mahmud Rafi</h1>
+      <div className="actions">
+        <a href="#projects">View work <ArrowDownRight size={19}/></a>
+        <a href="/resume/Modacher_Mahmud_Rafi_Resume.pdf" download>Resume <Download size={16}/></a>
       </div>
-      <a className="hero-scroll" href="#about" aria-label="Explore About Me"><ArrowDown size={20} /></a>
-    </section>
-  );
+    </div>
+    <div className="credits">
+      <a href="#projects"><ArrowDown size={18}/> Scroll to explore</a>
+      <div><a href="https://github.com/mahmudrafi24" aria-label="GitHub"><Github size={21}/></a>
+      <a href="https://linkedin.com/in/modacher-mahmud-rafi" aria-label="LinkedIn"><Linkedin size={21}/></a></div>
+    </div>
+  </section>
 }
