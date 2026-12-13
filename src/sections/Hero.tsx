@@ -1,42 +1,49 @@
 import { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowDownRight, Download, Github, Linkedin } from 'lucide-react'
 
-const phrases = ['Flutter apps.', 'Android apps.', 'iOS apps.']
+const titles = ['Flutter Developer', 'Mobile App Developer', 'Dart Developer']
+const name = 'Modacher\nMahmud Rafi'
 
 function Headline() {
-  const text = useRef<HTMLSpanElement>(null)
+  const title = useRef<HTMLSpanElement>(null)
+  const heading = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const node = text.current
-    if (!node) return
+    const role = title.current!
+    const label = heading.current!
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let timer: number
-    let index = 0
-    let deleting = false
 
-    function tick() {
-      if (!node) return
-      const phrase = phrases[index]
-      const length = (node.textContent?.length ?? 0) + (deleting ? -1 : 1)
-      node.textContent = phrase.slice(0, length)
-      if (length === phrase.length) {
-        deleting = true
-        timer = window.setTimeout(tick, 2000)
-      } else {
-        if (length === 0) {
-          index = (index + 1) % phrases.length
-          deleting = false
-        }
-        timer = window.setTimeout(tick, deleting ? 35 : 100)
-      }
-    }
-
-    const start = () => {
+    function start() {
       window.clearTimeout(timer)
-      index = 0
-      deleting = false
-      node.textContent = motion.matches ? phrases[0] : ''
-      if (!motion.matches) timer = window.setTimeout(tick, 500)
+      label.textContent = name
+      role.textContent = titles[0]
+      if (motion.matches) return
+      let length = 0
+      let index = 0
+      let deleting = false
+      label.textContent = role.textContent = ''
+      function type() {
+        if (length < name.length) {
+          label.textContent = name.slice(0, ++length)
+          timer = window.setTimeout(type, 75)
+          return
+        }
+        const phrase = titles[index]
+        const count = (role.textContent?.length ?? 0) + (deleting ? -1 : 1)
+        role.textContent = phrase.slice(0, count)
+        if (count === phrase.length) {
+          deleting = true
+          timer = window.setTimeout(type, 2400)
+        } else {
+          if (!count) {
+            deleting = false
+            index = (index + 1) % titles.length
+          }
+          timer = window.setTimeout(type, deleting ? 35 : 85)
+        }
+      }
+      timer = window.setTimeout(type, 200)
     }
     start()
     motion.addEventListener('change', start)
@@ -46,10 +53,15 @@ function Headline() {
     }
   }, [])
 
-  return <p>
-    <span className="sr-only">Flutter developer building Android and iOS apps.</span>
-    <span aria-hidden="true">I build <span className="typed" ref={text}>{phrases[0]}</span></span>
-  </p>
+  return <>
+    <p><span className="sr-only">Flutter Developer</span>
+      <span className="typed" aria-hidden="true" ref={title}>{titles[0]}</span>
+    </p>
+    <h1 aria-label="Md. Modacher Mahmud Rafi">
+      <span aria-hidden="true" className="name-template">Modacher<br/>Mahmud Rafi</span>
+      <span aria-hidden="true" className="name-copy" ref={heading}>{name}</span>
+    </h1>
+  </>
 }
 
 export default function Hero() {
@@ -57,7 +69,7 @@ export default function Hero() {
     <div className="portrait" aria-hidden="true" />
     <div className="billing">
       <Headline />
-      <h1 aria-label="Md. Modacher Mahmud Rafi">Modacher<br/>Mahmud Rafi</h1>
+
       <div className="actions">
         <a href="#projects">View work <ArrowDownRight size={19}/></a>
         <a href="/resume/Modacher_Mahmud_Rafi_Resume.pdf" download>Resume <Download size={16}/></a>

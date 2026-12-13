@@ -1,3 +1,4 @@
+import { ProjectReel } from './ProjectReel';
 import { useState } from 'react';
 import { ArrowUpRight, Github, Smartphone, Expand } from 'lucide-react';
 
@@ -116,12 +117,13 @@ export default function Projects() {
           <p>Here are some of my recent projects that showcase my skills in Flutter development
             and mobile app design.</p>
         </header>
+        <ProjectReel items={visibleProjects} key={filter} />
         <div className="project-filters" role="group" aria-label="Filter projects by category">
           {filters.map(category => <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}
         </div>
         <p className="sr-only" role="status">{visibleProjects.length} projects shown</p>
         <div className="project-phone-grid">
-          {visibleProjects.map(project => <article className="project-device" key={project.title}>
+          {visibleProjects.map(project => <article id={project.image.split("/").pop()?.split(".")[0]} className="project-device" key={project.title}>
             <div className="project-device-screen" tabIndex={0} role="region" aria-label={`${project.title} project details`}>
             <div className="project-device-bar"><Smartphone size={13} /><span>{project.category}</span></div>
             <Dialog>

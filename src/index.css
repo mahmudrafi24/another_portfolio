@@ -556,3 +556,38 @@ main section h2 {font-size:clamp(44px,6vw,100px)}
 .portrait {position:absolute;inset:0;pointer-events:none}
 .opening.in-motion {min-height:142svh}
 .opening.in-motion .poster {position:sticky;top:0}
+
+.poster h1 {position:relative}
+.name-template {visibility:hidden}
+.name-copy {position:absolute;inset:0;white-space:pre}
+.billing p {min-height:1.3em}
+.billing .typed:empty::after {opacity:0;animation:none}
+.reel {position:relative;isolation:isolate;height:clamp(420px,65svh,680px);background:#130e0d;overflow:hidden;margin:0 auto 36px}
+.shot {position:absolute;inset:0;opacity:0;transition:opacity 1.8s cubic-bezier(.2,.8,.2,1);background:radial-gradient(ellipse at 75% 50%,#66261f,#100d0d 68%)}
+.shot img {width:56%;margin-left:42%;height:100%;padding:5% 0;object-fit:contain;filter:blur(4px) brightness(.6);transform:scale(1.15);transition:transform 7s ease-out,filter 1.8s ease-out}
+.shot.showing {opacity:1;z-index:1}
+.showing img {transform:scale(1);filter:none}
+.caption,.markers,.transport {position:absolute;z-index:2;left:5%}
+.caption {top:28%;width:36%;text-align:left}
+.caption small,.caption a {text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.caption h3 {font:clamp(32px,4.6vw,74px)/1.1 Anton;text-transform:uppercase;margin:12px 0 20px}
+.caption a {border-bottom:1px solid #ff493b;padding-bottom:5px}
+.transport,.markers {display:flex;bottom:9%;gap:6px}
+.transport button {padding:10px}
+.transport button:hover {color:#ff493b}
+.markers {bottom:1%;right:5%}
+.markers button {flex:1;padding:14px 0}
+.markers button:before {display:block;content:'';height:3px;background:#ffffff45}
+.markers button[aria-pressed=true]:before {background:#ff493b}
+@media(max-width:700px){
+  .reel {height:clamp(500px,78svh,680px)}
+  .shot img {width:100%;margin:0;height:65%;padding:7%}
+  .caption {top:66%;width:90%}
+  .caption h3 {margin:3px 0;font-size:30px}
+  .transport {left:auto;right:4%;bottom:6%}
+  .transport button {padding:8px}
+  .caption small,.caption a {font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .shot,.shot img {transition:none}
+}
