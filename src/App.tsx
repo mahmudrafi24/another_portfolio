@@ -1,3 +1,4 @@
+import { useScrollMotion } from './hooks/useScrollMotion';
 import { useEffect, useState } from 'react';
 import { ThemeProvider } from './components/theme/ThemeProvider';
 import Navigation from './sections/Navigation';
@@ -11,6 +12,7 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
 function App() {
+  useScrollMotion();
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -22,7 +24,7 @@ function App() {
       <div className={`min-h-screen bg-bg transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
         <Navigation />
         <main id="main-content">
-          <Hero />
+          <div className="opening"><Hero /></div>
           <Projects />
           <About />
           <Skills />
